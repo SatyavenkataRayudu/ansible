@@ -1,0 +1,14 @@
+- name: Install application dependencies
+  package:
+    name: "{{ app_package }}"
+    state: present
+
+- name: Deploy application code
+  copy:
+    src: /your/local/app/code/
+    dest: /opt/myapp/
+
+- name: Start application service
+  service:
+    name: "{{ app_service }}"
+    state: started

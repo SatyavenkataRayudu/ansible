@@ -1,0 +1,15 @@
+- name: Install DB server
+  package:
+    name: "{{ db_package }}"
+    state: present
+
+- name: Start DB service
+  service:
+    name: "{{ db_service }}"
+    state: started
+    enabled: true
+
+- name: Create database
+  mysql_db:
+    name: "{{ db_name }}"
+    state: present

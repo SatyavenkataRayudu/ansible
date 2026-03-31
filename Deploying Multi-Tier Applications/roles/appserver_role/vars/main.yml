@@ -1,0 +1,3 @@
+app_package: python3
+app_service: myapp
+app_port: 5000
